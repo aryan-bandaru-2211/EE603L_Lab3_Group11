@@ -16,15 +16,20 @@ int main(void)
 
     GPIO_PORTF_DATA_R = 0x00;
 
+    int count = 0;
     while(1)
     {
         if ((GPIO_PORTF_DATA_R & 0x10) == 0)
         {
-            GPIO_PORTF_DATA_R = 0x02;
+            while ((GPIO_PORTF_DATA_R & 0x10) == 0){}
+            count = (count + 1) % 3;
         }
-        else
+
+        switch(count)
         {
-            GPIO_PORTF_DATA_R = 0x00;
+        case 0: GPIO_PORTF_DATA_R = 0x02;break;
+        case 1: GPIO_PORTF_DATA_R = 0x04;break;
+        case 2: GPIO_PORTF_DATA_R = 0x08;break;
         }
     }
 }
